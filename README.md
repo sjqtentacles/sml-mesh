@@ -28,6 +28,27 @@ val finer : Mesh.mesh = Mesh.subdivide m
 (* cube: 6 faces -> 24, 8 verts -> 26, Euler still 2 *)
 ```
 
+## Example
+
+`make example` builds and runs [`examples/demo.sml`](examples/demo.sml), which
+builds the built-in cube, reports its Euler characteristic and face normals,
+then subdivides it once and reports the same (output is byte-identical under
+MLton and Poly/ML):
+
+```
+sml-mesh demo
+=============
+
+cube: 8 verts, 6 faces
+  euler = 2
+  faceNormal (face 0) = {x=0.000, y=0.000, z=~1.000}
+  faceNormal (face 1) = {x=0.000, y=0.000, z=1.000}
+
+subdivide: 26 verts, 24 faces
+  euler = 2
+  faceNormal (face 0) = {x=0.000, y=0.000, z=~1.000}
+```
+
 ## Types
 
 ```sml
