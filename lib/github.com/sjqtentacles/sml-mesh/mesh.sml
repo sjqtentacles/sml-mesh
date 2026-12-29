@@ -52,7 +52,7 @@ struct
      planar, CCW-or-CW) face, taken relative to the first vertex, so collinear
      leading vertices do not matter; oriented to point away from the mesh
      centroid so it is the outward normal of a closed convex mesh. The zero
-     vector means the face has no area relative to its own size. *)
+     vector means the face has no area beyond rounding error. *)
   fun faceNormal (m : mesh) (face : face) : vertex =
     let
       val verts = #verts m
@@ -67,9 +67,13 @@ struct
         | sumCross (_, acc) = acc
       val raw = sumCross (rel, (0.0, 0.0, 0.0))
       val l = len3 raw
-      (* squared size of the face: the degeneracy cutoff scales with it *)
-      val size2 = List.foldl (fn (p, m) => Real.max (dot p p, m)) 0.0 rel
-      val (nx, ny, nz) = if l <= 1.0E~12 * size2 then (0.0, 0.0, 0.0)
+      (* The degeneracy cutoff follows the rounding error of `raw`: the size of
+         the face times the size of its coordinates. A fixed cutoff would lose
+         small faces, one from the face's size alone long thin ones. *)
+      fun longest ps = List.foldl (fn (p, m) => Real.max (len3 p, m)) 0.0 ps
+      val size = longest rel
+      val reach = longest (List.map (fn i => let val {x,y,z} = pt i in (x,y,z) end) face)
+      val (nx, ny, nz) = if l <= 1.0E~14 * size * reach then (0.0, 0.0, 0.0)
                          else case raw of (a,b,c) => (a/l, b/l, c/l)
       val cen = centroidOf verts
       val fromCen = vsub p0 { x = #1 cen, y = #2 cen, z = #3 cen }

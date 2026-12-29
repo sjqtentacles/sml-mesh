@@ -49,10 +49,24 @@ struct
            andalso Real.abs (#z a - #z b) < 1E~9 end) faces
     val () = check "cube scaled by 1e-7 has the same normals" (sameNormals 1E~7)
     val () = check "cube scaled by 1e7 has the same normals" (sameNormals 1E7)
+    (* rectangle 2e7 by 2e-6: thin, but its normal is well defined *)
+    val thin : M.mesh =
+      { verts = Array.tabulate (8, fn i =>
+          let val { x, y, z } = Array.sub (#verts c, i)
+          in { x = 1E7 * x, y = 1E~6 * y, z = z } end)
+      , faces = faces }
+    val () = checkReal "long thin face keeps its normal"
+      (~1.0, #z (M.faceNormal thin (List.nth (faces, 0))))
     val flat = withVerts (List.tabulate (8, fn i => (real i * 0.1, real i * 0.2, real i * 0.3)))
     val () = check "face with no area has the zero normal"
       (List.all (fn f =>
          let val { x, y, z } = M.faceNormal flat f
+         in Real.== (x, 0.0) andalso Real.== (y, 0.0) andalso Real.== (z, 0.0) end) faces)
+    val far = withVerts (List.tabulate (8, fn i =>
+      (1000.0 + real i * 0.1, 2000.0 + real i * 0.2, 3000.0 + real i * 0.3)))
+    val () = check "no area far from the origin: still the zero normal"
+      (List.all (fn f =>
+         let val { x, y, z } = M.faceNormal far f
          in Real.== (x, 0.0) andalso Real.== (y, 0.0) andalso Real.== (z, 0.0) end) faces)
     val () = check "no component is a negative zero"
       (List.all (fn f =>
