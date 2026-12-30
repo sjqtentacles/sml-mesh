@@ -2,8 +2,7 @@
    one level of linear Catmull-Clark subdivision. Deterministic: identical
    output on every run and both compilers. *)
 
-fun clean x = if Real.== (x, 0.0) then 0.0 else x
-fun fmt n x = Real.fmt (StringCvt.FIX (SOME n)) (clean x)
+fun fmt n x = Real.fmt (StringCvt.FIX (SOME n)) x
 fun fmtVertex ({x, y, z} : Mesh.vertex) =
   "{x=" ^ fmt 3 x ^ ", y=" ^ fmt 3 y ^ ", z=" ^ fmt 3 z ^ "}"
 

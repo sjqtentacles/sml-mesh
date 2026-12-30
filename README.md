@@ -64,8 +64,8 @@ type mesh = { verts : vertex array, faces : face list }
   stays watertight and Euler-invariant). No vertex-smoothing/averaging mask is
   applied, so the surface is preserved rather than rounded. It is therefore not
   Loop subdivision (which is for triangle meshes).
-- `faceNormal` computes the unit cross-product of two face edges and orients it
-  outward relative to the mesh centroid — correct for closed convex meshes.
+- `faceNormal` computes the unit normal over all vertices of the face (Newell's
+  method; the zero vector for a face with no area) and orients it outward relative to the mesh centroid — correct for closed convex meshes.
 - Subdivision is one level at a time; apply repeatedly for deeper refinement.
 - No mesh I/O (OBJ / STL import-export) — out of scope.
 - Non-manifold or open meshes may produce incorrect Euler numbers or normals.
