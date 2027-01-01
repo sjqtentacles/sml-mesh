@@ -1,6 +1,12 @@
 $(SML_LIB)/basis/basis.mlb
 ../lib/github.com/sjqtentacles/sml-mesh/mesh.mlb
 harness.sml
+fixtures.sml
+test_build.sml
+test_topo.sml
+test_geom.sml
+test_halfedge.sml
+test_scale.sml
 test.sml
 entry.sml
 main.sml
