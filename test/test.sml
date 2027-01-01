@@ -95,5 +95,12 @@ struct
     val c3 = M.subdivide c2
     val () = checkInt "twice-subdivided euler still 2" (2, M.euler c3)
     val () = check "twice-subdivided grew" (List.length (M.facesOf c3) > 24)
+
+    (* added suites, one file each *)
+    val () = TestBuild.run ()
+    val () = TestTopo.run ()
+    val () = TestGeom.run ()
+    val () = TestHalfEdge.run ()
+    val () = TestScale.run ()
   in Harness.run () end
 end
